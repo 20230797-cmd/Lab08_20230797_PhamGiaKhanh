@@ -1,0 +1,10 @@
+BÁO CÁO TỐI ƯU HÓA TRUY VẤN VỚI INDEX
+Họ tên: Phạm Gia Khánh - MSSV: 20230797
+
+1. Các Index đã tạo:
+   - idx_status_due ON loans(status, due_date): Để tối ưu cho câu Q8 (tìm phiếu quá hạn).
+   - idx_member_loan ON loans(member_id, loan_date): Để tối ưu cho câu Q10 (tìm bạn đọc tích cực).
+
+2. So sánh Trước và Sau khi có Index:
+   - Trước khi có Index: Khi chạy lệnh EXPLAIN, cột 'type' là 'ALL' (Full Table Scan) và cột 'rows' hiển thị số lượng lớn bản ghi cần quét. MySQL phải duyệt qua toàn bộ bảng loans để tìm dữ liệu.
+   - Sau khi có Index: Cột 'type' chuyển thành 'ref' (hoặc range), cột 'key' hiển thị tên index vừa tạo. Số lượng 'rows' cần quét giảm đi đáng kể. Điều này chứng tỏ truy vấn đã tìm kiếm trực tiếp dựa trên mục lục thay vì tìm tuần tự, giúp tăng tốc độ xử lý.
